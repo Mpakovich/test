@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Local catalog pilot</title>
+<main>
+  <h1>Local catalog pilot</h1>
+  <label>Search catalog <input id="search" type="search"></label>
+  <label>Category <select id="category"><option>All</option><option>Slots</option><option>Tables</option></select></label>
+  <button id="clear" type="button">Clear search</button>
+  <ul id="catalog" aria-label="Catalog"></ul>
+  <p id="empty" hidden>No matching titles</p>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <h2 id="preview-title"></h2>
+    <p>Preview only — no game session</p>
+    <button id="close" type="button">Close preview</button>
+  </dialog>
+</main>
+<script>
+  const entries = [
+    { title: 'Aurora Demo', category: 'Slots' },
+    { title: 'Harbor Demo', category: 'Tables' },
+    { title: 'Comet Demo', category: 'Slots' },
+    { title: 'Meadow Demo', category: 'Tables' },
+  ];
+  const search = document.getElementById('search');
+  const category = document.getElementById('category');
+  const catalog = document.getElementById('catalog');
+  const empty = document.getElementById('empty');
+  const preview = document.getElementById('preview');
+  let originButton;
+
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const matches = entries.filter(entry => entry.title.toLowerCase().includes(query)
+      && (category.value === 'All' || entry.category === category.value));
+    catalog.replaceChildren();
+    for (const entry of matches) {
+      const card = document.createElement('li');
+      card.setAttribute('aria-label', entry.title);
+      const heading = document.createElement('h2');
+      heading.textContent = entry.title;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Open preview';
+      button.addEventListener('click', () => {
+        originButton = button;
+        document.getElementById('preview-title').textContent = entry.title;
+        preview.showModal();
+      });
+      card.append(heading, button);
+      catalog.append(card);
+    }
+    empty.hidden = matches.length !== 0;
+  }
+  search.addEventListener('input', render);
+  category.addEventListener('change', render);
+  document.getElementById('clear').addEventListener('click', () => { search.value = ''; render(); });
+  document.getElementById('close').addEventListener('click', () => preview.close());
+  preview.addEventListener('close', () => originButton?.focus());
+  render();
+</script>
+</html>

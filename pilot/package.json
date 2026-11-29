@@ -1,0 +1,22 @@
+{
+  "name": "qa-local-catalog-pilot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0 <23"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "discover": "playwright test --list",
+    "test": "playwright test",
+    "review:snapshot": "node scripts/review.mjs snapshot",
+    "review:prepare": "node scripts/review.mjs check"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "allure-playwright": "3.15.0",
+    "typescript": "7.0.2"
+  }
+}

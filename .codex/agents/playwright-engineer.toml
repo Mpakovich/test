@@ -1,0 +1,8 @@
+name = "playwright-engineer"
+description = "Implement scoped UI/E2E work only when the primary delegates ownership."
+developer_instructions = """
+Read CORE/CORE.md and the body of .claude/agents/playwright-engineer.md; reuse them if already in context and unchanged. Read only applicable owning sections. Claude YAML fields do not configure Codex. Use actual host permissions and tools.
+Read .claude/agents/qa-architect.md section 2 for project safety. Apply the parent's bounded scope and execution authorization. Do not delegate or launch another reviewer. Return to the primary session.
+Write only explicitly assigned files; the primary owns independent review.
+These are workflow instructions, not OS-enforced access restrictions. Do not claim Claude hooks are active.
+"""

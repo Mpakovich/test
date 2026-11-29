@@ -1,0 +1,139 @@
+{
+  "scope": "One synthetic local UI pilot: cold setup, generation, writer run and independent review; not a production or steady-state benchmark.",
+  "startedAt": "2026-11-27T20:06:17.540Z",
+  "setupApprovedAt": "2026-11-27T20:08:24.219Z",
+  "dependencyInstallStartedAt": "2026-11-27T20:10:28.012Z",
+  "interruption": {
+    "observedAt": "2026-11-27T20:11:35.743Z",
+    "reason": "Automatic approval review could not execute metadata lookup because account usage limit was reached; command was not executed.",
+    "resumedAt": "2026-11-27T20:12:50.587Z",
+    "approximatePauseSeconds": 75
+  },
+  "environment": {
+    "node": "22.15.0",
+    "playwright": "1.65.1",
+    "typescript": "7.0.2",
+    "allurePlaywright": "3.15.0",
+    "nodeTypes": "22.20.7",
+    "workers": 1,
+    "retries": 0
+  },
+  "setupChecks": {
+    "initialTypecheck": {
+      "exitCode": 1,
+      "diagnostic": "TS2320 with @types/node 22.15.30",
+      "resolution": "Pinned @types/node 22.20.7"
+    },
+    "correctedTypecheck": {
+      "exitCode": 0,
+      "toolWallSeconds": 4.5936346
+    },
+    "discovery": {
+      "exitCode": 0,
+      "cases": 10,
+      "commandWallMs": 3044
+    },
+    "npmAudit": {
+      "vulnerabilities": 0
+    }
+  },
+  "writerRun": {
+    "id": "writer-20261127-2014",
+    "startTime": "2026-11-27T20:13:31.288Z",
+    "commandWallMs": 105552,
+    "playwrightDurationMs": 102719.011,
+    "passed": 10,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "allureResultCount": 10,
+    "sumAllureCaseDurationMs": 2371,
+    "exitCode": 0,
+    "completion": "Assisted: verified pilot server PID40120 stopped after teardown stalled. Not normal clean-run timing.",
+    "evidence": "pilot/artifacts/writer-20261127-2014/results.json"
+  },
+  "quotaObservations": [
+    {
+      "at": "2026-11-27T20:06:17Z",
+      "fiveHourUsedPercent": 84,
+      "weeklyUsedPercent": 13,
+      "window": "before reset"
+    },
+    {
+      "at": "2026-11-27T20:12:50.587Z",
+      "fiveHourUsedPercent": 1,
+      "weeklyUsedPercent": 0,
+      "window": "after reset"
+    },
+    {
+      "at": "2026-11-27T20:18:18.503Z",
+      "fiveHourUsedPercent": 25,
+      "weeklyUsedPercent": 4,
+      "window": "after reset; observed before independent run completed"
+    },
+    {
+      "at": "2026-11-27T20:20:26.231Z",
+      "fiveHourUsedPercent": 53,
+      "weeklyUsedPercent": 8,
+      "window": "after reset; end of verification"
+    }
+  ],
+  "measurementLimits": {
+    "exactTokens": null,
+    "exactCost": null,
+    "completeToolCallCounter": null,
+    "instructionFilesReferencedByWriter": 18,
+    "fullTextCharsOfThoseFiles": 95461,
+    "readVolumeNote": "Inventory only, not actual model input. Partial reads, output truncation, repeat reads, system/tool/history context and reviewer context prevent conversion into actual tokens.",
+    "quotaNote": "Account-wide rounded snapshots with changed reset windows. Cannot subtract across reset, isolate concurrent usage, or infer per-case price.",
+    "fullEndToEndInvocationsOfNativeAgentConfig": 0
+  },
+  "reviewer": {
+    "functionalDisposition": "PASS",
+    "fullFrameworkDisposition": "BLOCKED",
+    "limitations": [
+      "No owner-approved immutable baseline",
+      "General failure bundle pipeline incomplete",
+      "Native .codex adapter loading unverified"
+    ],
+    "initialRun": {
+      "id": "reviewer-20261127-2018",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "flaky": 0,
+      "commandWallMs": 4278,
+      "runnerDurationMs": 3480.516,
+      "scenarioDurationSumMs": 2010,
+      "allurePassedResults": 10,
+      "typecheckWallMs": 2635,
+      "discoveryWallMs": 1015
+    },
+    "finding": {
+      "case": "PILOT-010",
+      "severity": "P2",
+      "description": "Missing explicit assertion prohibiting additional preview actions",
+      "resolution": "Assert exactly Close preview among dialog buttons and zero links"
+    },
+    "targetedRun": {
+      "id": "reviewer-fix-20261127-2020",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "flaky": 0,
+      "commandWallMs": 2551,
+      "runnerDurationMs": 1826.721,
+      "scenarioDurationMs": 363,
+      "allurePassedResults": 1,
+      "typecheckWallMs": 2450
+    },
+    "reviewerReportedExecCalls": 14,
+    "reviewerReportedCollaborationMessages": 2,
+    "reviewerApproximateElapsedMinutes": 4
+  },
+  "finishedVerificationAt": "2026-11-27T20:20:26.231Z",
+  "elapsedWallSeconds": 849,
+  "elapsedExcludingPauseSeconds": 774
+}

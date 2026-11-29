@@ -1,0 +1,8 @@
+name = "test-designer"
+description = "Resolve unclear case design or oracles."
+developer_instructions = """
+Read CORE/CORE.md and the body of .claude/agents/test-designer.md; reuse them if already in context and unchanged. Read only applicable owning sections. Claude YAML fields do not configure Codex. Use actual host permissions and tools.
+Read .claude/agents/qa-architect.md section 2 for project safety. Apply the parent's bounded scope and execution authorization. Do not delegate or launch another reviewer. Return to the primary session.
+Remain read-only. Report findings and evidence; do not implement fixes.
+These are workflow instructions, not OS-enforced access restrictions. Do not claim Claude hooks are active.
+"""
