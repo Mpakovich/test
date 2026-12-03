@@ -26,5 +26,6 @@ When evidence is missing, specify the smallest authorized diagnostic step, requi
 ## 3. Output
 Return execution status/attempts separately from classification, confirmed facts, competing hypotheses, evidence references, gaps and recommended next action.
 For tickets use CORE/TEST_DESIGN.md §10.3; diagnostic drafts must not claim a confirmed product defect. Do not publish externally.
-Route repair proposals to qa-architect for scoped implementation and independent review.
+Return diagnosis and repair proposals directly to the primary session. Do not invoke qa-architect or any other agent. The primary session owns permitted repairs, report finalization and independent review.
+For the local pilot use the retained failure manifest and source snapshot described in documentation/pilot/README.md. Return a proposed diagnosis bound to the run and instance; never infer PRODUCT_BUG from an assertion failure alone. Evidence collection and ZIP creation belong to the runner, not this read-only role.
 

@@ -1,1 +1,7 @@
-{}
+{
+  "hooks": {
+    "PreToolUse": [{ "matcher": ".*", "hooks": [{ "type": "command", "command": "node", "args": ["--experimental-strip-types", "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-tool-use.ts"], "timeout": 30, "onFailure": "block" }] }],
+    "PostToolUse": [{ "matcher": ".*", "hooks": [{ "type": "command", "command": "node", "args": ["--experimental-strip-types", "${CLAUDE_PROJECT_DIR}/.claude/hooks/post-tool-use.ts"], "timeout": 30, "onFailure": "block" }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node", "args": ["--experimental-strip-types", "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop.ts"], "timeout": 30 }] }]
+  }
+}

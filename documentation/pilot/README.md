@@ -54,12 +54,41 @@ The mechanical result is PASS/FAIL/BLOCKED, with independentReview=REQUIRED and 
 
 The reviewer inspects code/packet authenticity and runs the same approved command for independently obtained evidence where required. It reads supervisor/runner.md and direct applicable CORE sections; loading every guard document is unnecessary. A packet does not certify business expectations, assertion meaning, security, architecture or coverage. It cannot authorize running modified code, and it does not replace host restrictions. Only use this profile for the inspected synthetic loopback pilot; other repositories need their own approved adapter.
 
-Command limits: typecheck/discovery 60 seconds each; execution 150 seconds, including the previously observed teardown risk. On timeout the command attempts to stop its own process tree (up to five seconds for Windows taskkill), then allows one second for process settlement. Unconfirmed termination records the owned PID and cleanupError; later stages stop. A process that the OS refuses to terminate may remain and needs authorized cleanup. These are wrapper limits, not relaxed test limits or a token budget. Existing Playwright case/global limits remain unchanged. There are no retries. Log collection is suitable for this bounded synthetic profile, not arbitrary secret-bearing workloads. Failed UI artifacts remain raw; the general failure-bundle limitation below still applies.
+Command limits: typecheck/discovery 60 seconds each; execution 150 seconds, including the previously observed teardown risk. On timeout the command attempts to stop its own process tree (up to five seconds for Windows taskkill), then allows one second for process settlement. Unconfirmed termination records the owned PID and cleanupError; later stages stop. A process that the OS refuses to terminate may remain and needs authorized cleanup. These are wrapper limits, not relaxed test limits or a token budget. Existing Playwright case/global limits remain unchanged. There are no retries. Log collection is suitable for this bounded synthetic profile, not arbitrary secret-bearing workloads. Safe raw evidence is retained alongside the failure bundle described below; the adapter remains limited to this synthetic local profile.
 
-JSON and raw Allure results are in pilot/artifacts/<run-id>/; they are ignored by Git and remain on this computer. There is no Allure HTML CLI installation. Failure screenshots/traces are configured; page-network policy evidence is attached for each test. No secrets/customer data are used. Retain artifacts locally for this evaluation; cleanup requires an explicit later instruction.
+JSON and raw Allure results are in pilot/artifacts/<run-id>/; they are ignored by Git and remain on this computer. There is no Allure HTML CLI installation. Failure screenshots and bounded diagnostic attachments are configured; page-network policy evidence is attached for each test. No secrets/customer data are used. Retain artifacts locally for this evaluation; cleanup requires an explicit later instruction.
 
-The full CORE failure bundle pipeline (automatic per-run failure ZIP, diagnostic tickets and complete sanitized console/network capture) is not implemented by this minimal pilot. No failed UI test occurred in the initial run, so no failure ZIP was required for that run. This pilot does not establish general framework readiness or complete CORE compliance. Failure-path verification would be separate approved work, not silently counted as another case.
+The pilot failure reporter now creates one failed_tests__<run-id>.zip automatically when a test instance has a recorded failure, including eventual retry passes. No failures means no ZIP. It checkpoints attempt evidence before finalization; a hard crash may still lose the active attempt. Recovery uses `npm.cmd run failures:finalize -- <run-id>` after the runner has terminated; incomplete evidence remains explicitly incomplete. The review wrapper attempts recovery after unsuccessful execution only when termination is confirmed. No new test cases or framework-unit tests are introduced by this adapter.
 
-The primary session implements and a separate reviewer checks; the current session uses explicit role instructions through the available agent tool. It is not proof that all seven native .codex/agents adapters auto-load in a fresh client session. Claude hooks are not active.
+This is a bounded single-command, single-project, unsharded local adapter. Multiple projects/shards are rejected, not silently archived separately. Product/CI consolidation needs a separately approved adapter; do not copy this synthetic evidence policy to real accounts. Evidence limits: 200 console/network events per test, 4 MiB per copied attachment, 1000 archive entries / 32 MiB ZIP. Limits preserve safe originals and surface gaps/errors. Files remain local; deletion/retention cleanup requires an explicit instruction. ZIP uses native Node ZIP32 STORE without new dependencies.
+
+The automatic fixture captures screenshots before context closure only on the approved local page; attachments reach Allure. Console event types and local method/status metadata are collected without console payloads, headers, bodies, query strings or outside-route URLs. Traces/video are excluded because this adapter cannot sanitize their binary contents. Capture omissions are recorded in gaps.json. The retained case source and app build hash identify independent expectations and the executed demo. Agent-written diagnoses must contain only reviewed synthetic facts; this is not a general secret-redaction pipeline.
+
+### Diagnosis and final archive
+
+Initial classification is UNKNOWN. Read failure-manifest.json, source-cases.md and the relevant attempt files only; failure-analyzer returns its proposed classification directly to the primary session. It does not repair files or run commands. The primary session fixes authorized test/framework problems, retaining the original run; verification after a fix uses a new run-id. Product bugs keep their correct failing tests. UNKNOWN remains an honest diagnostic draft.
+
+The primary session may write pilot/artifacts/<run-id>/diagnoses.json using actual manifest values, then run `npm.cmd run failures:finalize -- <run-id>` under the approved command policy:
+
+```json
+{
+  "runId": "COPY_FROM_MANIFEST",
+  "sourceHash": "COPY_FROM_MANIFEST",
+  "diagnoses": [{
+    "instance": "COPY_INSTANCE_KEY",
+    "classification": "UNKNOWN",
+    "summary": "Short observed issue, not a guessed cause",
+    "actual": "Observed result",
+    "rationale": "Facts, competing hypotheses and missing evidence",
+    "evidence": ["source-cases.md", "COPY_INSTANCE_KEY/attempt-0/errors.txt"],
+    "reproducibility": "One observed attempt; not independently reproduced",
+    "severity": "Not available"
+  }]
+}
+```
+
+Allowed classifications and ticket fields are owned by CORE/TEST_DESIGN.md §§10.2–10.3. Confirmed diagnoses require existing evidence and the source expectation; validation checks structure/references, not semantic truth. Independent review must validate the conclusion before acceptance. PRODUCT_BUG produces a Bug Report; all other classifications produce an explicit diagnostic draft. Both use bug-ticket.md per CORE. Nothing is published externally. Re-finalization refreshes the same run archive and derived tickets; source snapshot and attempt evidence are preserved. Do not edit raw evidence to make a diagnosis fit.
+
+The primary session implements and a separate reviewer checks. This is not proof that all seven adapters load in a fresh client session. Claude hooks are registered for Claude only; their real target-machine verification remains outstanding (documentation/claude-setup.md §9.4). They do not execute in Codex.
 
 References: [Playwright installation](https://playwright.dev/docs/intro), [Allure configuration](https://allurereport.org/docs/playwright-configuration/). See measurements.md for observed results and measurement limits.

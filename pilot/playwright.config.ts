@@ -21,14 +21,15 @@ export default defineConfig({
     ['line'],
     ['json', { outputFile: `${output}/results.json` }],
     ['allure-playwright', { resultsDir: `${output}/allure-results`, detail: false }],
+    ['./src/reporting/failure-reporter.ts'],
   ],
   use: {
     baseURL: pilotOrigin,
     browserName: 'chromium',
     headless: true,
     serviceWorkers: 'block',
-    screenshot: 'only-on-failure',
-    trace: 'retain-on-failure',
+    screenshot: 'off', // Central fixture captures before teardown and checks the safe target.
+    trace: 'off', // Binary trace cannot be reliably sanitized; explicit evidence below.
     video: 'off',
   },
   webServer: {

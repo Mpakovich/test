@@ -16,7 +16,7 @@ Unknown cause stays UNKNOWN with concrete hypotheses and a bounded proposed diag
 
 ## 3. Handoff
 Return expected/source, observed facts, safe evidence references, uncertainty and next authorized action.
-qa-architect may invoke the existing failure-analyzer specialist for deeper diagnosis; this module does not spawn additional agents.
+The primary session may invoke the existing failure-analyzer specialist for a concrete unresolved diagnosis and receives its result directly; this module does not spawn additional agents.
 Repairs return to the writing engineer, followed by fresh independent verification.
 A confirmed product defect does not convert a failing execution into PASS. Any exceptional acceptance follows CORE/DEFINITION_OF_DONE.md §3 and requires its explicit reviewed disposition.
 

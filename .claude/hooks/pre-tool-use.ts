@@ -50,16 +50,16 @@ export function secret(relative: string): boolean {
     || /\.(?:pem|key|p12|pfx)$/i.test(p) || /^(?:settings\.local\.json|\.mcp\.json)$/i.test(p)));
 }
 export function protectedFile(relative: string): boolean {
-  return /^(?:CORE|\.claude|supervisor|\.git|\.github)(?:\/|$)/i.test(relative)
+  return /^(?:CORE|\.claude|\.codex|\.agents|supervisor|\.git|\.github)(?:\/|$)/i.test(relative)
     || /(?:^|\/)(?:package(?:-lock)?\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|tsconfig[^/]*\.json|playwright\.config\.[^/]+|eslint\.config\.[^/]+|\.npmrc|\.gitignore|AGENTS\.md|CLAUDE\.md)$/i.test(relative);
 }
-const ignored = new Set(['.git','node_modules','artifacts','reports','test-results','playwright-report','allure-results','allure-report']);
+const ignored = new Set(['.git','.browsers','node_modules','artifacts','reports','test-results','playwright-report','allure-results','allure-report']);
 export function fingerprint(): string {
   const hash = createHash('sha256'); let count = 0, bytes = 0;
   function walk(directory: string, prefix = ''): void {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true }).sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
       const rel = prefix + entry.name, full = path.join(directory, entry.name);
-      if ((!prefix && ignored.has(entry.name)) || secret(rel)) continue;
+      if ((entry.isDirectory() && ignored.has(entry.name)) || secret(rel)) continue;
       if (entry.isSymbolicLink()) throw new Error('Snapshot link');
       if (entry.isDirectory()) { walk(full, rel + '/'); continue; }
       if (!entry.isFile()) throw new Error('Special file');
@@ -124,7 +124,8 @@ async function main(): Promise<void> {
   if (['Write','Edit','MultiEdit','NotebookEdit'].includes(name)) {
     const target = safePath(args.file_path ?? args.notebook_path, event.cwd);
     if (secret(target.relative) || protectedFile(target.relative)) return deny('Protected policy/configuration or sensitive file; use separate owner maintenance.');
-    if (!/^(?:src|tests|test-data|documentation)(?:\/|$)/.test(target.relative)) return deny('Write is outside implementation paths: src, tests, test-data, documentation.');
+    const diagnosis = /^pilot\/artifacts\/[a-zA-Z0-9-]{1,64}\/diagnoses\.json$/.test(target.relative);
+    if (!diagnosis && !/^(?:(?:src|tests|test-data|documentation)|pilot\/(?:src|tests))(?:\/|$)/.test(target.relative)) return deny('Write is outside implementation paths or the pilot diagnosis handoff.');
   } else if (name === 'Read') {
     if (secret(safePath(args.file_path, event.cwd).relative)) return deny('Sensitive path cannot enter model context.');
   } else if (name === 'Grep') {

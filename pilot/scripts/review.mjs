@@ -10,9 +10,12 @@ const repo = path.resolve(pilot, '..');
 const source = 'documentation/pilot/cases.md';
 const trees = ['pilot/src', 'pilot/tests', 'pilot/app'];
 const fixed = ['pilot/package.json', 'pilot/package-lock.json', 'pilot/tsconfig.json',
-  'pilot/playwright.config.ts', 'pilot/scripts/review.mjs', source,
-  'documentation/pilot/README.md', 'AGENTS.md', 'CLAUDE.md',
-  '.claude/agents/code-reviewer.md', 'supervisor/runner.md', 'supervisor/quality_gate.md'];
+  'pilot/playwright.config.ts', 'pilot/scripts/review.mjs', 'pilot/scripts/finalize-failures.mjs', source,
+  'documentation/pilot/README.md', 'README.md', 'AGENTS.md', 'CLAUDE.md',
+  '.claude/agents/code-reviewer.md', '.claude/agents/failure-analyzer.md',
+  '.claude/settings.json', '.claude/hooks/pre-tool-use.ts', '.claude/hooks/post-tool-use.ts', '.claude/hooks/stop.ts',
+  'supervisor/failure_analyzer.md', 'documentation/claude-setup.md',
+  'supervisor/runner.md', 'supervisor/quality_gate.md'];
 const sha = data => createHash('sha256').update(data).digest('hex');
 const relative = file => path.relative(repo, file).split(path.sep).join('/');
 const writeJson = (file, value) => fs.writeFileSync(file, JSON.stringify(value, null, 2) + '\n');
@@ -97,7 +100,7 @@ function createDiffs(folder, before, after) {
     if (diff.error || ![0, 1].includes(diff.status)) throw Error('Could not create baseline diff');
     const output = path.join(folder, `change-${changes.length + 1}.diff`);
     fs.writeFileSync(output, diff.stdout);
-    changes.push({ path: name, kind: !old.has(name) ? 'ADDED' : !current.has(name) ? 'REMOVED' : 'MODIFIED', diff: relative(output) });
+    changes.push({ path: name, kind: !old.has(name) ? 'BASELINE_NOT_CAPTURED' : !current.has(name) ? 'REMOVED' : 'MODIFIED', diff: relative(output) });
   }
   return changes;
 }
@@ -213,6 +216,9 @@ async function main() {
       packet.stages.push(result);
       if (result.exitCode !== 0 || result.timedOut || result.cleanupError) {
         packet.mechanical = 'FAIL';
+        if (name === 'execution' && result.terminationConfirmed && !result.cleanupError) {
+          packet.stages.push(await command(folder, 'failure-finalization', ['--experimental-strip-types', 'scripts/finalize-failures.mjs', runId], env, 30_000));
+        }
         throw Error(`${name} failed; later stages not executed, see retained logs`);
       }
       const reportPath = name === 'discovery' ? safeFile(repo, result.stdout) : path.join(folder, 'results.json');
